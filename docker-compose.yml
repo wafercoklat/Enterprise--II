@@ -1,0 +1,38 @@
+version: "3.8"
+
+services:
+  odoo-crm:
+    build: .
+    image: odoo-crm:18.0
+    container_name: crm_odoo
+
+    environment:
+      DB_HOST: erp_db
+      DB_PORT: 5432
+      DB_USER: admin
+      DB_PASSWORD: TRX46ffkx4211$2#
+      DB_NAME: crm_live
+
+    networks:
+      - proxy
+      - internal
+
+    volumes:
+      - odoo-crm-web:/var/lib/odoo
+      - /home/apps/odoo_enterprise:/mnt/enterprise-addons
+      - /home/apps/odoo_enterprise/config/crm.conf:/etc/odoo/odoo.conf
+
+    restart: always
+
+    ports:
+      - "8070:8069"
+
+volumes:
+  odoo-crm-web:
+
+networks:
+  proxy:
+    external: true
+    name: docker-cakra_app-network
+
+  internal:
