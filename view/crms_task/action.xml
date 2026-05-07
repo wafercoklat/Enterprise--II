@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_crms_activity" model="ir.actions.act_window">
+        <field name="name">Activities</field>
+        <field name="res_model">crms.activity</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_crms_activity_search"/>
+        <field name="context">{'search_default_filter_created': 0}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first Activity to start managing your sales pipeline effectively.
+            </p>
+            <p>
+                Manage your activities, track their progress, and convert them into opportunities.
+            </p>
+        </field>
+    </record>
+</odoo>

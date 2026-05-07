@@ -1,0 +1,34 @@
+<odoo>
+  <data>
+    <record id="view_mt_user_form" model="ir.ui.view">
+      <field name="name">mt.user.form</field>
+      <field name="model">res.users</field>
+      <field name="arch" type="xml">
+        <form string="User" class="ic_uom_form">
+          <sheet>
+            <field name="avatar_1920" widget="image"
+              options="{'size': [96, 96]}"
+              class="oe_avatar" />
+            <div class="oe_title">
+              <field name="name" placeholder="Full Name..." />
+            </div>
+
+            <group>
+              <group string="Account">
+                <field name="login" string="Email / Login" />
+                <field name="password" />
+                <field name="branch_id" />
+                <field name="active" widget="ic_toggle" />
+              </group>
+              <group string="Access">
+                <field name="groups_id"
+                  widget="many2many_checkboxes"
+                  domain="[('id', 'in', allowed_group_ids)]" />
+              </group>
+            </group>
+          </sheet>
+        </form>
+      </field>
+    </record>
+  </data>
+</odoo>

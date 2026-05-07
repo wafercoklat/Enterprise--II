@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ─────────────────────────────────────────────
+         INQUIRY — LIST VIEW
+    ───────────────────────────────────────────── -->
+
+    <record id="view_crms_inquiry_list" model="ir.ui.view">
+        <field name="name">crms.inquiry.list</field>
+        <field name="model">crms.inquiry</field>
+        <field name="arch" type="xml">
+            <list string="List"
+                decoration-muted="state == 'draft'"
+                decoration-info="state == 'created'">
+                <field name="number" />
+                <field name="date" />
+                <field name="subject" />
+                <field name="account_id" optional="show" />
+                <!-- <field name="transportation_id" optional="show" /> -->
+                <field name="stage" optional="show" />
+                <!-- <field name="service_type_id" optional="show" /> -->
+                <field name="bussines_unit_id" optional="show" />
+                <!-- <field name="quotation_no" optional="show" /> -->
+            </list>
+        </field>
+    </record>
+
+
+    <!-- ─────────────────────────────────────────────
+         INQUIRY — SEARCH VIEW
+    ───────────────────────────────────────────── -->
+
+    <record id="view_crms_inquiry_search" model="ir.ui.view">
+        <field name="name">crms.inquiry.search</field>
+        <field name="model">crms.inquiry</field>
+        <field name="arch" type="xml">
+            <search string="Search CRM Inquiries">
+
+                <field name="number" string="Lead Number" />
+                <field name="subject" string="Account Name" />
+                <field name="account_id" string="Contact Person" />
+                <field name="contact_id" string="Account Disabled" />
+                <field name="stage" optional="show" />
+                <!-- <field name="service_type_id" optional="show" /> -->
+                <field name="bussines_unit_id" optional="show" />
+                <!-- <field name="quotation_no" optional="show" /> -->
+
+                <separator />
+
+                <!-- Filters -->
+                <filter name="filter_draft"
+                    string="Draft"
+                    domain="[('state', '=', 'draft')]" />
+                <filter name="filter_created"
+                    string="Created"
+                    domain="[('state', '=', 'created')]" />
+
+                <separator />
+
+                <filter name="filter_today"
+                    string="Today"
+                    domain="[('date', '=', context_today().strftime('%Y-%m-%d'))]" />
+                <filter name="filter_this_month"
+                    string="This Month"
+                    domain="[
+                            ('date', '&gt;=', (context_today() + relativedelta(day=1)).strftime('%Y-%m-%d')),
+                            ('date', '&lt;=', (context_today() + relativedelta(day=31)).strftime('%Y-%m-%d'))
+                        ]" />
+
+                <!-- Group By -->
+                <group expand="0" string="Group By">
+                    <filter name="group_vendor"
+                        string="Customer"
+                        context="{'group_by': 'account_id'}" />
+                    <filter name="group_vendor"
+                        string="Contact"
+                        context="{'group_by': 'contact_id'}" />
+                </group>
+
+            </search>
+        </field>
+    </record>
+</odoo>

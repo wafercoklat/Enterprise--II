@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ─────────────────────────────────────────────
+         CRM ACTIVITY — LIST VIEW
+    ───────────────────────────────────────────── -->
+
+    <record id="view_crms_activity_list" model="ir.ui.view">
+        <field name="name">crms.activity.list</field>
+        <field name="model">crms.activity</field>
+        <field name="arch" type="xml">
+            <list string="List"
+                decoration-muted="state == 'draft'"
+                decoration-info="state == 'created'">
+                <field name="number" />
+                <field name="date" />
+                <field name="subject" />
+                <field name="account_id" optional="show" />
+                <field name="from_date" optional="show" />
+                <field name="to_date" optional="show" />
+                <field name="meeting_venue" optional="show" />
+                <field name="location" optional="show" />
+                <field name="purpose" optional="show" />
+            </list>
+        </field>
+    </record>
+
+
+    <!-- ─────────────────────────────────────────────
+         CRM ACTIVITY — SEARCH VIEW
+    ───────────────────────────────────────────── -->
+
+    <record id="view_crms_activity_search" model="ir.ui.view">
+        <field name="name">crms.activity.search</field>
+        <field name="model">crms.activity</field>
+        <field name="arch" type="xml">
+            <search string="Search CRM Activities">
+
+                <field name="number" string="Activity Number" />
+                <field name="subject" string="Subject" />
+                <field name="account_id" string="Customer" />
+                <field name="from_date" string="From Date" />
+                <field name="to_date" string="To Date" />
+                <field name="meeting_venue" string="Meeting Venue" />
+                <field name="location" string="Location" />
+                <field name="purpose" string="Purpose" />
+
+                <separator />
+
+                <!-- Filters -->
+                <filter name="filter_draft"
+                    string="Draft"
+                    domain="[('state', '=', 'draft')]" />
+                <filter name="filter_created"
+                    string="Created"
+                    domain="[('state', '=', 'created')]" />
+
+                <separator />
+
+                <filter name="filter_today"
+                    string="Today"
+                    domain="[('date', '=', context_today().strftime('%Y-%m-%d'))]" />
+                <filter name="filter_this_month"
+                    string="This Month"
+                    domain="[
+                            ('date', '&gt;=', (context_today() + relativedelta(day=1)).strftime('%Y-%m-%d')),
+                            ('date', '&lt;=', (context_today() + relativedelta(day=31)).strftime('%Y-%m-%d'))
+                        ]" />
+
+                <!-- Group By -->
+                <group expand="0" string="Group By">
+                    <filter name="group_vendor"
+                        string="Customer"
+                        context="{'group_by': 'account_id'}" />
+                </group>
+
+            </search>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,343 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ─────────────────────────────────────────────
+         PURCHASE ORDER TYPE
+    ───────────────────────────────────────────── -->
+
+    <record id="view_ap_purchase_order_type_list" model="ir.ui.view">
+        <field name="name">ap.purchase.order.type.list</field>
+        <field name="model">ap.purchase.order.type</field>
+        <field name="arch" type="xml">
+            <list string="Purchase Types" editable="bottom">
+                <field name="code" optional="show"/>
+                <field name="name"/>
+                <field name="description" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ap_purchase_order_type_form" model="ir.ui.view">
+        <field name="name">ap.purchase.order.type.form</field>
+        <field name="model">ap.purchase.order.type</field>
+        <field name="arch" type="xml">
+            <form string="Purchase Type">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="description" nolabel="1" placeholder="Description..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <!-- ─────────────────────────────────────────────
+         PURCHASE ORDER — FORM VIEW
+    ───────────────────────────────────────────── -->
+
+    <record id="view_ap_purchase_order_form" model="ir.ui.view">
+        <field name="name">ap.purchase.order.form</field>
+        <field name="model">ap.purchase.order</field>
+        <field name="arch" type="xml">
+            <form string="Purchase Order">
+
+                <!-- ── Status Bar ── -->
+                <header>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,created,validated,closed"/>
+
+                    <!-- <button name="action_validate"
+                            string="Validate"
+                            type="object"
+                            class="btn-primary"
+                            invisible="state != 'created'"/>
+
+                    <button name="action_set_created"
+                            string="Confirm"
+                            type="object"
+                            class="btn-primary"
+                            invisible="state != 'draft'"/>
+
+                    <button name="action_void"
+                            string="Void"
+                            type="object"
+                            class="btn-danger"
+                            invisible="state not in ('created', 'validated')"
+                            confirm="Are you sure you want to void this Purchase Order?"/>
+
+                    <button name="action_reset_to_draft"
+                            string="Reset to Draft"
+                            type="object"
+                            invisible="state != 'created'"/> -->
+                </header>
+
+                <sheet>
+
+                    <!-- ── Void Banner ── -->
+                    <div class="alert alert-danger mb-3" role="alert"
+                         invisible="not void">
+                        <i class="fa fa-ban me-2"/>
+                        This purchase order has been <strong>voided</strong>
+                        <span invisible="not void_by"> by
+                            <field name="void_by" readonly="1" nolabel="1" class="d-inline"/>
+                        </span>
+                        <span invisible="not void_date"> on
+                            <field name="void_date" readonly="1" nolabel="1" class="d-inline"/>
+                        </span>
+                    </div>
+
+                    <!-- ── Title Row ── -->
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="flex-grow-1">
+                            <h2 class="mb-0">
+                                <field name="number"
+                                       readonly="1"
+                                       placeholder="Auto-generated"
+                                       class="text-muted"/>
+                            </h2>
+                        </div>
+                    </div>
+
+                    <!-- ── Main Info ── -->
+                    <group>
+                        <group string="Order Info">
+                            <field name="date"
+                                   readonly="is_readonly"/>
+                            <field name="expected_date"
+                                   readonly="is_readonly"/>
+                            <field name="type_id"
+                                   readonly="is_readonly"/>
+                            <field name="ref"
+                                   readonly="is_readonly"
+                                   placeholder="External reference..."/>
+                        </group>
+
+                        <group string="Vendor">
+                            <field name="vendor_id"
+                                   readonly="is_readonly"
+                                   options="{'no_create': True}"/>
+                            <field name="payment_term"
+                                   readonly="is_readonly"/>
+                            <field name="terms"
+                                   readonly="is_readonly"/>
+                            <!-- <field name="terms_date"
+                                   readonly="1"/> -->
+                        </group>
+                    </group>
+
+                    <group>
+                        <group string="Currency &amp; Shipment">
+                            <field name="currency_id"
+                                   readonly="is_readonly"
+                                   options="{'no_create': True}"/>
+                            <field name="rate"
+                                   readonly="is_readonly"
+                                   widget="float"
+                                   digits="[16,6]"/>
+                            <field name="is_allow_partial_shipment"
+                                   readonly="is_readonly"/>
+                        </group>
+
+                        <group string="Delivery">
+                            <field name="deliver_to_origin"
+                                   readonly="is_readonly"/>
+                            <field name="deliver_to_destination"
+                                   readonly="is_readonly"/>
+                            <!-- <field name="cost_center_id"
+                                   readonly="is_readonly"/> -->
+                        </group>
+                    </group>
+
+                    <!-- ── Items Tab ── -->
+                    <notebook>
+                        <page string="Order Items" name="items">
+                            <field name="item_ids"
+                                   readonly="is_readonly"
+                                   widget="one2many_list"
+                                   mode="list">
+                                <list editable="bottom"
+                                      string="Purchase Order Items">
+                                    <field name="item_id"
+                                           options="{'no_create': True}"/>
+                                    <field name="uom_id"
+                                           options="{'no_create': True}"/>
+                                    <field name="warehouse_id"
+                                           optional="show"
+                                           options="{'no_create': True}"/>
+                                    <field name="qty"/>
+                                    <field name="price"/>
+                                    <field name="discount"
+                                           optional="show"/>
+                                    <field name="amount"
+                                           readonly="1"
+                                           sum="Subtotal"/>
+                                    <field name="qty_realize"
+                                           optional="hide"
+                                           readonly="1"/>
+                                    <field name="note"
+                                           optional="hide"/>
+                                    <!-- <field name="purchase_request_item_id" optional="hide"/> -->
+                                </list>
+                            </field>
+                        </page>
+
+                        <page string="Extra Charges" name="extra_charges">
+                            <field name="extra_charges_items"
+                                   readonly="is_readonly"
+                                   widget="one2many_list"
+                                   mode="list">
+                                <list editable="bottom"
+                                      string="Extra Charges">
+                                    <!-- Tambahkan field sesuai model extra charges -->
+                                    <field name="amount" sum="Total Extra"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <page string="Remarks &amp; Attachments" name="remarks">
+                            <group>
+                                <field name="remark"
+                                       nolabel="1"
+                                       readonly="is_readonly"
+                                       placeholder="Additional remarks..."
+                                       widget="html"/>
+                            </group>
+                            <separator string="Attachments"/>
+                            <field name="attachment_ids"
+                                   widget="many2many_binary"
+                                   string="Attached Files"/>
+                        </page>
+
+                        <page string="Validation Info" name="validation"
+                              invisible="not validated">
+                            <group>
+                                <group string="Validated">
+                                    <field name="validated_by" readonly="1"/>
+                                    <field name="validated_date" readonly="1"/>
+                                </group>
+                                <group string="Voided" invisible="not void">
+                                    <field name="void_by" readonly="1"/>
+                                    <field name="void_date" readonly="1"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+
+                    <!-- ── Summary / Totals ── -->
+                    <div class="o_totals_section mt-3">
+                        <div class="row justify-content-end">
+                            <div class="col-md-5">
+                                <table class="table table-sm table-borderless o_subtotal_table">
+                                    <tbody>
+                                        <tr>
+                                            <td class="text-muted">Subtotal</td>
+                                            <td class="text-end fw-semibold">
+                                                <field name="amount_total"
+                                                       readonly="1"
+                                                       widget="monetary"
+                                                       options="{'currency_field': 'currency_id'}"/>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <span class="text-muted">Discount</span>
+                                                <span class="ms-1 text-muted">(
+                                                    <field name="discount"
+                                                           readonly="is_readonly"
+                                                           class="d-inline"
+                                                           nolabel="1"/>
+                                                    %)
+                                                </span>
+                                            </td>
+                                            <td class="text-end text-danger">
+                                                (<field name="amount_discount"
+                                                        readonly="1"
+                                                        widget="monetary"
+                                                        options="{'currency_field': 'currency_id'}"/>)
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <span class="text-muted">PPN</span>
+                                                <span class="ms-1 text-muted">(
+                                                    <field name="tax"
+                                                           readonly="is_readonly"
+                                                           class="d-inline"
+                                                           nolabel="1"/>
+                                                    %)
+                                                </span>
+                                            </td>
+                                            <td class="text-end">
+                                                <field name="amount_tax"
+                                                       readonly="1"
+                                                       widget="monetary"
+                                                       options="{'currency_field': 'currency_id'}"/>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <span class="text-muted">PPh</span>
+                                                <span class="ms-1 text-muted">(
+                                                    <field name="pph"
+                                                           readonly="is_readonly"
+                                                           class="d-inline"
+                                                           nolabel="1"/>
+                                                    %)
+                                                </span>
+                                            </td>
+                                            <td class="text-end text-danger">
+                                                (<field name="amount_pph"
+                                                        readonly="1"
+                                                        widget="monetary"
+                                                        options="{'currency_field': 'currency_id'}"/>)
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <span class="text-muted">PPh 22</span>
+                                                <span class="ms-1 text-muted">(
+                                                    <field name="pph_22"
+                                                           readonly="is_readonly"
+                                                           class="d-inline"
+                                                           nolabel="1"/>
+                                                    %)
+                                                </span>
+                                            </td>
+                                            <td class="text-end text-danger">
+                                                (<field name="amount_pph22"
+                                                        readonly="1"
+                                                        widget="monetary"
+                                                        options="{'currency_field': 'currency_id'}"/>)
+                                            </td>
+                                        </tr>
+                                        <tr class="border-top">
+                                            <td class="fw-bold fs-5 pt-2">Net Total</td>
+                                            <td class="text-end fw-bold fs-5 pt-2 text-primary">
+                                                <field name="net_total"
+                                                       readonly="1"
+                                                       widget="monetary"
+                                                       options="{'currency_field': 'currency_id'}"/>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                </sheet>
+
+                <!-- ── Chatter ── -->
+                <chatter/>
+
+            </form>
+        </field>
+    </record>
+</odoo>

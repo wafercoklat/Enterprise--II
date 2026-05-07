@@ -1,0 +1,63 @@
+<odoo>
+    <data>
+        <!-- Search -->
+        <record id="view_crm_transportation_mode_search" model="ir.ui.view">
+            <field name="name">crms.transportation.mode.search</field>
+            <field name="model">crms.transportation.mode</field>
+            <field name="arch" type="xml">
+                <search string="CRM Transportation Modes">
+                    <field name="name" string="Name" />
+                    <filter name="active" string="Active"
+                        domain="[('disabled', '=', False)]" />
+                    <filter name="inactive" string="Inactive"
+                        domain="[('disabled', '=', True)]" />
+
+                    <separator />
+                </search>
+            </field>
+        </record>
+
+        <!-- List -->
+        <record id="view_crm_transportation_mode_list" model="ir.ui.view">
+            <field name="name">crms.transportation.mode.list</field>
+            <field name="model">crms.transportation.mode</field>
+            <field name="arch" type="xml">
+                <list string="CRM Transportation Modes" class="crms_transportation_mode_list">
+                    <field name="name" />
+                    <field name="disabled" />
+                </list>
+            </field>
+        </record>
+
+        <!-- Form — you'll need this too since action references it -->
+        <record id="view_crm_transportation_mode_form" model="ir.ui.view">
+            <field name="name">crms.transportation.mode.form</field>
+            <field name="model">crms.transportation.mode</field>
+            <field name="arch" type="xml">
+                <form string="CRM Transportation Mode">
+                    <sheet>
+                        <group>
+                            <field name="name" />
+                            <field name="disabled" />
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Action — must come AFTER all views it references -->
+        <record id="action_crm_transportation_mode" model="ir.actions.act_window">
+            <field name="name">CRM Transportation Modes</field>
+            <field name="res_model">crms.transportation.mode</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="view_crm_transportation_mode_search" />
+            <field name="view_ids"
+                eval="[
+                    (5, 0, 0),
+                    (0, 0, {'view_mode': 'list', 'view_id': ref('view_crm_transportation_mode_list')}),
+                    (0, 0, {'view_mode': 'form', 'view_id': ref('view_crm_transportation_mode_form')}),
+                ]" />
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ─────────────────────────────────────────────
+         CRM TASK — FORM VIEW
+    ───────────────────────────────────────────── -->
+
+    <record id="view_crms_task_form" model="ir.ui.view">
+        <field name="name">crms.task.form</field>
+        <field name="model">crms.task</field>
+        <field name="arch" type="xml">
+            <form string="Task Details" class="o_form_view o_form_view_studio">
+
+                <!-- ── Status Bar ── -->
+                <header>
+                    <field name="state" widget="statusbar" />
+                    <button name="action_confirm"
+                        string="Confirm Task"
+                        type="object"
+                        class="btn-primary"
+                        invisible="state != 'draft'"/>
+                </header>
+
+                <sheet> 
+                    <!-- ── Title Row ── -->
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="flex-grow-1">
+                            <h2 class="mb-0">
+                                <!-- Tampil kalau number sudah ada -->
+                                <field name="number"
+                                    readonly="1"
+                                    class="text-muted"
+                                    invisible="not number" />
+                                <!-- Tampil kalau number belum ada -->
+                                <span class="text-muted fst-italic"
+                                    invisible="number">
+                                    ~ New Task ~
+                                </span>
+                            </h2>
+                        </div>
+                    </div>
+
+                    <!-- ── Main Info ── -->
+                    <group>
+                        <group string="Task Details">
+
+                            <group colspan="2">
+                                <field name="subject" />
+                                <field name="date" />
+                                <field name="account_id" />
+                                <field name="contact_id" />
+                                <field name="status_id" />
+                                <field name="description" />
+                                <field name="vertical_industry" />
+                                <field name="business_unit" />
+                                <field name="competitor_assumption" />
+                                <field name="intencity_id" />
+                                <field name="estimation_value" />
+                                <field name="periode_id" />
+                                <field name="priority_id" />
+                                <field name="notes" />
+                                <field name="amount" />
+                            </group>
+                        </group>
+                    </group>
+                </sheet>
+
+                <!-- ── Chatter ── -->
+                <chatter />
+
+            </form>
+        </field>
+    </record>
+</odoo>

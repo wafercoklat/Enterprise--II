@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ─────────────────────────────────────────────
+         CRM Account — FORM VIEW
+    ───────────────────────────────────────────── -->
+
+    <record id="view_crms_form" model="ir.ui.view">
+        <field name="name">crms.account.form</field>
+        <field name="model">crms.account</field>
+        <field name="arch" type="xml">
+            <form string="Account Details" class="o_form_view o_form_view_studio">
+
+                <!-- ── Status Bar ── -->
+                <header>
+                    <field name="state" widget="statusbar" />
+                </header>
+
+                <sheet>
+
+                    <!-- ══════════════════════════════════════════
+                         TITLE
+                    ══════════════════════════════════════════ -->
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"
+                                placeholder="Customer Name..."
+                                invisible="not name" />
+                            <span class="text-muted fst-italic"
+                                invisible="name">
+                                ~ New Account ~
+                            </span>
+                        </h1>
+                    </div>
+
+                    <!-- ══════════════════════════════════════════
+                         GROUP 1: Primary Address
+                    ══════════════════════════════════════════ -->
+                    <group string="Primary Information">
+                        <group>
+                            <field name="nib" string="NIB" />
+                            <field name="npwp" string="NPWP" />
+                            <field name="type_industry" string="Type of Industry" />
+                            <field name="address" string="Address" />
+                            <field name="village" string="Village" />
+                            <field name="sub_district" string="Sub District" />
+                        </group>
+                        <group>
+                            <field name="regency" string="Regency" />
+                            <field name="city" string="City" />
+                            <field name="postal_code" string="Postal Code" />
+                        </group>
+                    </group>
+
+                    <!-- ══════════════════════════════════════════
+                         GROUP 2: Secondary Address
+                    ══════════════════════════════════════════ -->
+                    <group string="Secondary Information">
+                        <group>
+                            <field name="nib2" string="NIB II" />
+                            <field name="npwp2" string="NPWP II" />
+                            <field name="type_industry2" string="Type of Industry II" />
+                            <field name="address2" string="Address II" />
+                            <field name="village2" string="Village II" />
+                            <field name="sub_district2" string="Sub District II" />
+                        </group>
+                        <group>
+                            <field name="regency2" string="Regency II" />
+                            <field name="city2" string="City II" />
+                            <field name="postal_code2" string="Postal Code II" />
+                        </group>
+                    </group>
+
+                    <!-- ══════════════════════════════════════════
+                         CONTACTS
+                    ══════════════════════════════════════════ -->
+                    <separator string="Contacts" />
+                    <field name="contact_ids" nolabel="1">
+                        <list editable="bottom">
+                            <field name="name" string="PIC Name" />
+                            <field name="phone" />
+                            <field name="mobile" />
+                            <field name="email" />
+                            <field name="secondary_email" string="Secondary Email" />
+                        </list>
+                    </field>
+
+                    <!-- ══════════════════════════════════════════
+                         INQUIRIES
+                    ══════════════════════════════════════════ -->
+                    <separator string="Inquiries" />
+                    <field name="inquiry_ids" nolabel="1" readonly="1">
+                        <list>
+                            <field name="number" string="Inquiry No" />
+                            <field name="date" string="Date" />
+                            <field name="subject" string="Subject" />
+                            <field name="type_id" string="Type" />
+                            <field name="bussines_unit_id" string="Business Unit" />
+                            <field name="state" string="Status" />
+                        </list>
+                    </field>
+
+                    <!-- ══════════════════════════════════════════
+                         QUOTATIONS
+                    ══════════════════════════════════════════ -->
+                    <separator string="Quotations" />
+                    <field name="quotation_ids" nolabel="1" readonly="1">
+                        <list>
+                            <field name="number" string="Quotation No" />
+                            <field name="date" string="Date" />
+                            <field name="subject" string="Subject" />
+                            <field name="currency_id" string="Currency" groups="base.group_multi_currency" />
+                            <field name="net_total" string="Net Total" />
+                            <field name="state" string="Status" />
+                        </list>
+                    </field>
+
+                    <!-- ══════════════════════════════════════════
+                         ACTIVITIES (CRM)
+                    ══════════════════════════════════════════ -->
+                    <separator string="Activities" />
+                    <field name="crm_activity_ids" nolabel="1" readonly="1">
+                        <list>
+                            <field name="number" string="Activity No" />
+                            <field name="date" string="Date" />
+                            <field name="subject" string="Subject" />
+                            <field name="meeting_venue" string="Venue" />
+                            <field name="purpose" string="Purpose" />
+                            <field name="state" string="Status" />
+                        </list>
+                    </field>
+
+                    <!-- ══════════════════════════════════════════
+                         TASKS
+                    ══════════════════════════════════════════ -->
+                    <separator string="Tasks" />
+                    <field name="task_ids" nolabel="1" readonly="1">
+                        <list>
+                            <field name="number" string="Task No" />
+                            <field name="date" string="Date" />
+                            <field name="subject" string="Subject" />
+                            <field name="status_id" string="Status" />
+                            <field name="priority_id" string="Priority" />
+                            <field name="estimation_value" string="Estimation" />
+                            <field name="state" string="State" />
+                        </list>
+                    </field>
+
+                </sheet>
+
+                <!-- ── Chatter ── -->
+                <chatter />
+
+            </form>
+        </field>
+    </record>
+
+</odoo>

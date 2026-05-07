@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ─────────────────────────────────────────────
+         CRM LEAD — FORM VIEW
+    ───────────────────────────────────────────── -->
+
+    <record id="view_crms_lead_form" model="ir.ui.view">
+        <field name="name">crms.lead.form</field>
+        <field name="model">crms.lead</field>
+        <field name="arch" type="xml">
+            <form string="Lead Details" class="o_form_view o_form_view_studio">
+
+                <!-- ── Status Bar ── -->
+                <header>
+                    <field name="state" widget="statusbar" />
+                    <button name="action_confirm"
+                        string="Confirm Lead"
+                        type="object"
+                        class="btn-primary"
+                        invisible="state != 'draft'" />
+                    <button
+                        name="action_convert"
+                        string="Convert to Account"
+                        type="object"
+                        class="oe_highlight"
+                        confirm="Apakah Anda yakin ingin mengkonversi lead ini ke Account?"
+                    />
+                </header>
+
+                <sheet> 
+                    <!-- ── Title Row ── -->
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="flex-grow-1">
+                            <h2 class="mb-0">
+                                <!-- Tampil kalau number sudah ada -->
+                                <field name="number"
+                                    readonly="1"
+                                    class="text-muted"
+                                    invisible="not number" />
+                                <!-- Tampil kalau number belum ada -->
+                                <span class="text-muted fst-italic"
+                                    invisible="number">
+                                    ~ New Lead ~
+                                </span>
+                            </h2>
+                        </div>
+                    </div>
+
+                    <!-- ── Main Info ── -->
+                    <group>
+                        <group string="Lead">
+                            <group colspan="2">
+                                <group>
+                                    <field name="date"
+                                        readonly="is_readonly" />
+                                </group>
+                                <group>
+                                    <field name="approach_date" string="Approach Date"
+                                        readonly="is_readonly" />
+                                </group>
+                            </group>
+
+                            <group colspan="2">
+                                <group>
+                                    <field name="currency_id"
+                                        readonly="is_readonly" />
+                                </group>
+                                <group>
+                                    <field name="target_goal"
+                                        readonly="is_readonly" />
+                                </group>
+                            </group>
+
+
+                        </group>
+                        <group string="Lead Details">
+                            <field name="leadsource_id"
+                                readonly="is_readonly" />
+                            <field name="leadstatus_id"
+                                readonly="is_readonly" />
+                        </group>
+                    </group>
+
+                    <group>
+                        <group string="Account">
+                            <field name="account_name"
+                                readonly="is_readonly"
+                                options="{'no_create': True}" />
+                            <field name="account_nib"
+                                readonly="is_readonly" />
+                            <field name="account_npwp"
+                                readonly="is_readonly" />
+                            <field name="account_address"
+                                readonly="is_readonly" />
+                            <field name="account_village"
+                                readonly="is_readonly" />
+                            <field name="account_sub_district"
+                                readonly="is_readonly" />
+                            <field name="account_regency"
+                                readonly="is_readonly" />
+                            <field name="account_city"
+                                readonly="is_readonly" />
+                            <field name="account_postal_code"
+                                readonly="is_readonly" />
+                            <field name="account_type_industry"
+                                readonly="is_readonly" />
+                            <field name="account_nib2"
+                                readonly="is_readonly" />
+                            <field name="account_npwp2"
+                                readonly="is_readonly" />
+                            <field name="account_address2"
+                                readonly="is_readonly" />
+                            <field name="account_village2"
+                                readonly="is_readonly" />
+                            <field name="account_sub_district2"
+                                readonly="is_readonly" />
+                            <field name="account_regency2"
+                                readonly="is_readonly" />
+                            <field name="account_city2"
+                                readonly="is_readonly" />
+                            <field name="account_postal_code2"
+                                readonly="is_readonly" />
+                        </group>
+
+                        <group string="Contact Person">
+                            <field name="contact_pic_name"
+                                readonly="is_readonly"
+                                options="{'no_create': True}" />
+                            <field name="contact_phone"
+                                readonly="is_readonly" />
+                            <field name="contact_mobile"
+                                readonly="is_readonly" />
+                            <field name="contact_email"
+                                readonly="is_readonly" />
+                            <field name="contact_secondary_email"
+                                readonly="is_readonly" />
+                        </group>
+                    </group>
+                </sheet>
+
+                <!-- ── Chatter ── -->
+                <chatter />
+
+            </form>
+        </field>
+    </record>
+</odoo>

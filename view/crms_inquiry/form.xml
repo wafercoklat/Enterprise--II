@@ -1,0 +1,366 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ─────────────────────────────────────────────
+         CRM INQUIRY — FORM VIEW
+    ───────────────────────────────────────────── -->
+
+    <record id="view_crms_inquiry_form" model="ir.ui.view">
+        <field name="name">crms.inquiry.form</field>
+        <field name="model">crms.inquiry</field>
+        <field name="arch" type="xml">
+            <form string="inquiry Details" class="o_form_view o_form_view_studio">
+
+                <!-- ── Status Bar ── -->
+                <header>
+                    <field name="state" widget="statusbar" />
+                    <button name="action_confirm" string="Confirm inquiry" type="object"
+                        class="btn-primary"
+                        invisible="state != 'draft'" />
+                    <button name="action_confirm" string="Inquiry" type="object" class="btn-primary"
+                        invisible="urutan != 1 or state != 'created'" />
+                    <button name="action_confirm" string="Create Deal" type="object"
+                        class="btn-primary"
+                        invisible="state != 'created' or urutan != 1" />
+                    <button name="action_confirm" string="Continue to Create Deal" type="object"
+                        class="btn-primary"
+                        invisible="state != 'created' or urutan != 2" />
+                    <button name="action_confirm" string="Win" type="object" class="btn-primary"
+                        invisible="state != 'created' or urutan != 3" />
+                    <button name="action_confirm" string="Lost" type="object" class="btn-primary"
+                        invisible="state != 'created' or urutan != 3" />
+                    <button name="action_print" string="🖨️ Print" type="object"
+                        class="btn btn-primary" />
+                    <!-- <button name="action_confirm" string="✉️ Send To Email" type="object"
+                        class="btn btn-primary" /> -->
+                </header>
+
+
+                <sheet>
+                    <!-- Computed readonly flag (invisible helper) -->
+                    <field name="is_readonly" invisible="1" />
+                    <field name="validated" invisible="1" />
+                    <field name="void" invisible="1" />
+
+                    <!-- Validated Banner -->
+                    <div class="alert alert-success d-flex align-items-center mb-3"
+                        role="alert"
+                        invisible="not validated">
+                        <i class="fa fa-check-circle me-2" />
+                        <span> Validated by <field name="validated_by"
+                                readonly="1"
+                                class="d-inline fw-bold"
+                                options="{'no_open': True}" /> on <field name="validated_date"
+                                readonly="1"
+                                class="d-inline" />
+                        </span>
+                    </div>
+
+                    <!-- Void Banner -->
+                    <div class="alert alert-danger d-flex align-items-center mb-3"
+                        role="alert"
+                        invisible="not void">
+                        <i class="fa fa-ban me-2" />
+                        <span> Voided by <field name="void_by"
+                                readonly="1"
+                                class="d-inline fw-bold"
+                                options="{'no_open': True}" /> on <field name="void_date"
+                                readonly="1"
+                                class="d-inline" />
+                        </span>
+                    </div>
+
+                    <!-- Document Number + Title Row -->
+                    <group>
+                        <field name="stage" widget="statusbar" nolabel="1" />
+                    </group>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="number"
+                                readonly="1"
+                                class="text-muted"
+                                invisible="not number" />
+                            <!-- Tampil kalau number belum ada -->
+                            <span class="text-muted fst-italic"
+                                invisible="number">
+                                ~ New Inquiry ~
+                            </span>
+                        </h1>
+                        <h2>
+                            <field name="subject"
+                                placeholder="Subject..."
+                                required="1"
+                                readonly="is_readonly" />
+                        </h2>
+                    </div>
+
+                    <!-- ══════════════════════════════════════════
+                         GROUP 1: General Information
+                    ══════════════════════════════════════════ -->
+                    <group string="Internal Information">
+                        <group>
+                            <field name="date"
+                                required="1"
+                                readonly="is_readonly" />
+
+                            <field name="currency_id"
+                                required="1"
+                                readonly="is_readonly"
+                                options="{'no_create': False}" />
+
+                            <field name="rate"
+                                readonly="is_readonly" />
+
+                            <field name="stage"
+                                string="Stage"
+                                readonly="is_readonly"
+                                options="{'no_create': False}" />
+
+                            <field name="create_uid"
+                                readonly="1" />
+                        </group>
+                        <group>
+                            <field name="account_id"
+                                string="Customer"
+                                required="1"
+                                readonly="is_readonly"
+                                options="{'no_create': False}" />
+
+                            <field name="contact_id"
+                                required="1"
+                                readonly="is_readonly"
+                                options="{'no_create': False}" />
+
+                            <field name="contact_email"
+                                readonly="1"
+                                string="Mail To" />
+
+                            <field name="bussines_unit_id"
+                                string="Business Unit"
+                                required="1"
+                                readonly="is_readonly"
+                                options="{'no_create': False}" />
+                        </group>
+                    </group>
+
+                    <!-- ══════════════════════════════════════════
+                         GROUP 2: Classification
+                    ══════════════════════════════════════════ -->
+                    <group string="Inquiry Information">
+                        <group>
+                            <field name="type_id"
+                                string="Type Inquiry"
+                                widget="many2many_tags"
+                                readonly="is_readonly"
+                                options="{'no_create': False}" />
+
+                            <field name="shipper"
+                                string="Shipper / Consignee"
+                                readonly="is_readonly" />
+
+                        </group>
+                    </group>
+
+                    <group string="Inquiry Shipment">
+                        <group>
+                            <field name="transportation_id"
+                                string="Transportation Mode"
+                                widget="many2many_tags"
+                                readonly="is_readonly"
+                                options="{'no_create': False}" />
+
+                            <field name="incoterms_id"
+                                string="Incoterms"
+                                readonly="is_readonly"
+                                options="{'no_create': False}" />
+
+                        </group>
+                        <group>
+                            <field name="incoterms_id"
+                                string="Incoterms"
+                                readonly="is_readonly"
+                                options="{'no_create': False}" />
+                        </group>
+                    </group>
+
+                    <!-- ══════════════════════════════════════════
+                         GROUP 3: Cargo & Route
+                    ══════════════════════════════════════════ -->
+                    <group string="Inquiry Description">
+                        <group>
+                            <field name="qty"
+                                string="Qty (Volume)"
+                                readonly="is_readonly" />
+                            <field name="detail_address"
+                                string="Port / Point Of Loading / Destination (Detail Address)"
+                                readonly="is_readonly"
+                                colspan="2" />
+                        </group>
+                        <group>
+                            <field name="cargo"
+                                string="Cargo Commodity / Type / HS Code"
+                                readonly="is_readonly" />
+
+                            <field name="cargo_weight"
+                                string="Cargo Weight (KG) / Volume / Packaging"
+                                readonly="is_readonly" />
+
+                            <field name="cargo_status"
+                                string="Status Cargo"
+                                readonly="is_readonly" />
+                        </group>
+                    </group>
+
+                    <group string="Deal Information">
+                        <group>
+                            <field name="service_id"
+                                string="Service"
+                                required="1"
+                                readonly="is_readonly"
+                                options="{'no_create': False}" />
+
+                            <field name="service_type_id"
+                                string="Service Type"
+                                required="1"
+                                readonly="is_readonly"
+                                options="{'no_create': False}" />
+
+                            <field name="bussines_unit_id"
+                                required="1"
+                                readonly="is_readonly"
+                                options="{'no_create': False}" />
+
+                            <field name="remark"
+                                required="1"
+                                readonly="is_readonly"
+                                options="{'no_create': False}" />
+                        </group>
+
+                        <group>
+                            <field name="deal_date"
+                                required="1"
+                                readonly="is_readonly"
+                                options="{'no_create': False}" />
+
+                            <field name="cargo_packaging"
+                                required="1"
+                                readonly="is_readonly"
+                                options="{'no_create': False}" />
+                        </group>
+                    </group>
+
+                    <group string="Deal Additional Informations">
+                        <group>
+                            <field name="origin"
+                                string="Origin (Kelurahan, Kota)"
+                                readonly="is_readonly" />
+                            <field name="destination"
+                                string="Destination (Kelurahan, Kota)"
+                                readonly="is_readonly" />
+                        </group>
+                        <group>
+                            <field name="estimation"
+                                string="Estimation Tariff"
+                                readonly="is_readonly" />
+
+                            <field name="costing_procurement"
+                                string="Costing Procurement"
+                                readonly="is_readonly" />
+                        </group>
+
+                    </group>
+
+                    <!-- ══════════════════════════════════════════
+                         GROUP 5: Validation Info (always readonly)
+                    ══════════════════════════════════════════ -->
+                    <group string="Validation Info" invisible="not validated and not void">
+                        <group>
+                            <field name="validated_by" readonly="1" />
+                            <field name="validated_date" readonly="1" />
+                        </group>
+                        <group>
+                            <field name="void_by" readonly="1" />
+                            <field name="void_date" readonly="1" />
+                        </group>
+                    </group>
+
+                    <!-- ══════════════════════════════════════════
+                         NOTEBOOK TABS
+                    ══════════════════════════════════════════ -->
+                    <notebook>
+
+                        <!-- Tab: Remark -->
+                        <page string="Remark" name="remark">
+                            <group>
+                                <field name="remark"
+                                    string="Remark"
+                                    nolabel="1"
+                                    readonly="is_readonly" />
+                            </group>
+                        </page>
+
+                        <!-- Tab: Quotation -->
+                        <page string="Quotation" name="quotation">
+
+                            <!-- Related fields from linked quotation -->
+                            <!-- <group string="Linked Quotation Info">
+                                <group>
+                                    <field name="quotation_no"
+                                        string="Quotation Number"
+                                        readonly="1" />
+                                    <field name="quotation_date"
+                                        string="Quotation Date"
+                                        readonly="1" />
+                                </group>
+                                <group>
+                                    <field name="quotation_subject"
+                                        string="Subject"
+                                        readonly="1" />
+                                    <field name="quotation_attention"
+                                        string="Attention"
+                                        readonly="1" />
+                                </group>
+                            </group> -->
+
+                            <!-- One2many list -->
+                            <!-- <field name="quotation_id"
+                                string="Quotations"
+                                readonly="is_readonly"
+                                mode="list">
+                                <list string="Quotations" editable="bottom">
+                                    <column_invisible>parent.is_readonly</column_invisible>
+                                    <field name="number" string="Number" readonly="1" />
+                                    <field name="date" string="Date" />
+                                    <field name="subject" string="Subject" />
+                                    <field name="attention" string="Attention" />
+                                </list>
+                            </field> -->
+                        </page>
+
+                        <!-- Tab: Task -->
+                        <page string="Task" name="task">
+                            <!-- <field name="task_id"
+                                string="Tasks"
+                                readonly="is_readonly"
+                                mode="list">
+                                <list string="Tasks" editable="bottom">
+                                    <field name="name" string="Task Name" />
+                                    <field name="user_id" string="Assignee"
+                                        options="{'no_create': False}" />
+                                    <field name="date_deadline" string="Deadline" />
+                                    <field name="stage_id" string="Stage"
+                                        options="{'no_create': False}" />
+                                </list>
+                            </field> -->
+                        </page>
+
+                    </notebook>
+                </sheet>
+
+                <!-- ── Chatter ── -->
+                <chatter />
+
+            </form>
+        </field>
+    </record>
+</odoo>

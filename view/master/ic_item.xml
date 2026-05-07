@@ -1,0 +1,100 @@
+<odoo>
+    <data>
+        <!-- Search -->
+        <record id="view_ic_item_search" model="ir.ui.view">
+            <field name="name">ic.item.search</field>
+            <field name="model">ic.item</field>
+            <field name="arch" type="xml">
+                <search string="Items">
+                    <field name="name" string="Name" />
+                    <filter name="active" string="Active"
+                        domain="[('disabled', '=', False)]" />
+                    <filter name="inactive" string="Inactive"
+                        domain="[('disabled', '=', True)]" />
+
+                    <separator />
+                </search>
+            </field>
+        </record>
+
+        <!-- List -->
+        <record id="view_ic_item_list" model="ir.ui.view">
+            <field name="name">ic.item.list</field>
+            <field name="model">ic.item</field>
+            <field name="arch" type="xml">
+                <list string="Items" class="ic_item_list">
+                    <field name="name" />
+                    <field name="code" />
+                    <field name="currency_id" />
+                    <field name="category_id" />
+                    <field name="type" />
+                    <field name="uom_id1" />
+                    <field name="is_crm" />
+                    <field name="is_stockable" />
+                    <field name="is_service" />
+                    <field name="disabled" />
+                </list>
+            </field>
+        </record>
+
+        <!-- Form — you'll need this too since action references it -->
+        <record id="view_ic_item_form" model="ir.ui.view">
+            <field name="name">ic.item.form</field>
+            <field name="model">ic.item</field>
+            <field name="arch" type="xml">
+                <form string="IC Item">
+                    <sheet>
+                        <group col="3">
+                            <group string="General">
+                                <field name="name" />
+                                <field name="code" />
+                                <field name="currency_id" />
+                                <field name="category_id" />
+                                <field name="type" />
+                                <field name="disabled" />
+                            </group>
+
+                            <group string="Accounts">
+                                <field name="sales_account_id" />
+                                <field name="service_account_id" />
+                                <field name="sales_return_account_id" />
+                                <field name="sales_discount_account_id" />
+                                <field name="purchase_account_id" />
+                                <field name="purchase_return_account_id" />
+                                <field name="purchase_discount_account_id" />
+                                <field name="usage_account_id" />
+                                <field name="usage_return_account_id" />
+                                <field name="inventory_beginning_account_id" />
+                                <field name="inventory_ending_account_id" />
+                                <field name="cog_account_id" />
+                            </group>
+
+                            <group string="Default">
+                                <field name="is_crm" />
+                                <field name="is_stockable" />
+                                <field name="is_service" />
+                                <field name="is_assembly" />
+                            </group>
+
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Action — must come AFTER all views it references -->
+        <record id="action_ic_item" model="ir.actions.act_window">
+            <field name="name">Items</field>
+            <field name="res_model">ic.item</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="view_ic_item_search" />
+            <field name="view_ids"
+                eval="[
+                    (5, 0, 0),
+                    (0, 0, {'view_mode': 'list', 'view_id': ref('view_ic_item_list')}),
+                    (0, 0, {'view_mode': 'form', 'view_id': ref('view_ic_item_form')}),
+                ]" />
+        </record>
+
+    </data>
+</odoo>

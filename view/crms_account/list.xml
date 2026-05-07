@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ─────────────────────────────────────────────
+         CRM Account — LIST VIEW
+    ───────────────────────────────────────────── -->
+
+    <record id="view_crms_account_list" model="ir.ui.view">
+        <field name="name">crms.account.list</field>
+        <field name="model">crms.account</field>
+        <field name="arch" type="xml">
+            <list string="List"
+                decoration-muted="state == 'draft'"
+                decoration-info="state == 'created'">
+                <field name="name" />
+                <field name="npwp" />
+                <field name="address" />
+                <field name="nib" optional="show" />
+                <field name="city" optional="show" />
+                <field name="lead_number" />
+            </list>
+        </field>
+    </record>
+
+
+    <!-- ─────────────────────────────────────────────
+         CRM Account — SEARCH VIEW
+    ───────────────────────────────────────────── -->
+
+    <record id="view_crms_account_search" model="ir.ui.view">
+        <field name="name">crms.account.search</field>
+        <field name="model">crms.account</field>
+        <field name="arch" type="xml">
+            <search string="Search CRM accounts">
+
+                <field name="name" string="account Number" />
+                <field name="lead_number" string="Lead Number"/>
+                <field name="contact_name" string="PIC Name"/>
+                <field name="disabled" string="Account Disabled" />
+
+                <separator />
+
+                <!-- Filters -->
+                <filter name="filter_draft"
+                    string="Draft"
+                    domain="[('state', '=', 'draft')]" />
+                <filter name="filter_created"
+                    string="Created"
+                    domain="[('state', '=', 'created')]" />
+
+                <separator />
+
+                <filter name="filter_today"
+                    string="Today"
+                    domain="[('create_date', '=', context_today().strftime('%Y-%m-%d'))]" />
+                <filter name="filter_this_month"
+                    string="This Month"
+                    domain="[
+                            ('create_date', '&gt;=', (context_today() + relativedelta(day=1)).strftime('%Y-%m-%d')),
+                            ('create_date', '&lt;=', (context_today() + relativedelta(day=31)).strftime('%Y-%m-%d'))
+                        ]" />
+
+                <!-- Group By -->
+                <group expand="0" string="Group By">
+                    <filter name="group_vendor"
+                        string="Customer"
+                        context="{'group_by': 'city'}" />
+                </group>
+
+            </search>
+        </field>
+    </record>
+</odoo>

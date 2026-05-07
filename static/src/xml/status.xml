@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+  <t t-name="apps.StatusIndicator">
+    <span t-attf-class="ic-badge {{ isDisabled ? 'ic-badge-inactive' : 'ic-badge-active' }}">
+      <span t-attf-class="ic-status-dot {{ isDisabled ? 'ic-dot-inactive' : 'ic-dot-active' }}"/>
+      <t t-if="isDisabled">Inactive</t>
+      <t t-else="">Active</t>
+    </span>
+  </t>
+</templates>

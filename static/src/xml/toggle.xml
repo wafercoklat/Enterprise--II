@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+  <t t-name="apps.ToggleField">
+    <div class="ic-toggle-wrap" t-on-click="toggle">
+      <div t-attf-class="ic-toggle {{ isOn ? 'ic-toggle-on' : '' }}">
+        <div class="ic-toggle-knob"/>
+      </div>
+      <span t-attf-class="ic-toggle-label {{ isOn ? 'ic-toggle-label-on' : '' }}">
+        <t t-if="isOn">Disabled</t>
+        <t t-else="">Active</t>
+      </span>
+    </div>
+  </t>
+</templates>

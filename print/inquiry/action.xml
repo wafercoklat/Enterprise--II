@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Report Action (tombol Print di Odoo) -->
+    <record id="action_crms_inquiry" model="ir.actions.report">
+        <field name="name">CRM Inquiry</field>
+        <field name="model">crms.inquiry</field>
+        <field name="path">inquiry</field> 
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">apps.report_freight_inquiry_template</field>
+        <field name="report_file">apps.report_freight_inquiry_template</field>
+        <field name="print_report_name">'Inquiry - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_crms_inquiry"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="base.paperformat_a4"/>
+    </record>
+
+</odoo>

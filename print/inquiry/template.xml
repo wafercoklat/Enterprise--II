@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<template id="report_freight_inquiry_template">
+    <t t-call="web.html_container">
+        <t t-foreach="docs" t-as="o">
+            <t t-call="web.external_layout">
+
+                <div class="page">
+
+                    <!-- ── Custom styles ─────────────────────────────── -->
+                    <style>
+                        .inquiry-wrapper {
+                            font-family: Arial, sans-serif;
+                            font-size: 11pt;
+                            color: #222;
+                        }
+
+                        /* Header */
+                        .inq-header {
+                            display: flex;
+                            justify-content: space-between;
+                            align-items: flex-start;
+                            margin-bottom: 18px;
+                        }
+                        .inq-header .logo-area {
+                            display: flex;
+                            flex-direction: column;
+                            align-items: center;
+                        }
+                        .inq-header .logo-area img {
+                            height: 60px;
+                            width: auto;
+                        }
+                        .inq-header .company-name {
+                            font-size: 13pt;
+                            font-weight: bold;
+                            margin-top: 6px;
+                            text-align: center;
+                        }
+                        .inq-header .meta-right {
+                            text-align: right;
+                            font-size: 10pt;
+                            line-height: 1.8;
+                        }
+                        .inq-header .meta-right .inq-number {
+                            font-size: 13pt;
+                            font-weight: bold;
+                        }
+
+                        /* Doc number label */
+                        .doc-number-label {
+                            font-size: 10pt;
+                            font-weight: bold;
+                            margin-bottom: 10px;
+                        }
+
+                        /* Table */
+                        .inq-table {
+                            width: 100%;
+                            border-collapse: collapse;
+                            font-size: 10.5pt;
+                        }
+                        .inq-table th,
+                        .inq-table td {
+                            border: 1px solid #999;
+                            padding: 6px 10px;
+                            vertical-align: top;
+                        }
+                        .inq-table thead th {
+                            background-color: #f0f0f0;
+                            font-weight: bold;
+                            text-align: center;
+                            font-size: 10pt;
+                        }
+                        .inq-table tbody td:first-child {
+                            text-align: center;
+                            width: 30px;
+                            color: #555;
+                        }
+                        .inq-table tbody td:nth-child(2) {
+                            width: 42%;
+                            color: #444;
+                        }
+                        .inq-table tbody td:nth-child(3) {
+                            font-weight: normal;
+                        }
+
+                        /* Footer signature */
+                        .inq-footer {
+                            margin-top: 18px;
+                            font-size: 10.5pt;
+                        }
+                        .inq-footer .req-label {
+                            display: inline;
+                        }
+                        .inq-footer .req-name {
+                            font-weight: bold;
+                            font-size: 12pt;
+                        }
+                    </style>
+
+                    <!-- ── Main wrapper ──────────────────────────────── -->
+                    <div class="inquiry-wrapper">
+
+                        <!-- Header: Logo + Company + Meta -->
+                        <div class="inq-header">
+                            <div class="logo-area">
+                                <!-- Logo perusahaan dari res.company -->
+                                <t t-if="o.env.company.logo">
+                                    <img t-att-src="'data:image/png;base64,' + o.env.company.logo.decode('utf-8')"
+                                         alt="Company Logo"/>
+                                </t>
+                                <div class="company-name">
+                                    <t t-esc="o.env.company.name"/>
+                                </div>
+                            </div>
+                            <div class="meta-right">
+                                <div>
+                                    <t t-esc="o.date.strftime('%b %d, %Y') if o.date else ''"/>
+                                </div>
+                                <div class="inq-number">
+                                    <t t-esc="o.name"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Doc Number Label -->
+                        <div class="doc-number-label">
+                            DOC NUMBER: <t t-esc="o.doc_number"/>
+                        </div>
+
+                        <!-- Inquiry Table -->
+                        <table class="inq-table">
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>Deskripsi</th>
+                                    <th>Item</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+
+                                <!-- 1. Customer -->
+                                <tr>
+                                    <td>1</td>
+                                    <td>Customer</td>
+                                    <td><t t-esc="o.customer_id.name if o.customer_id else ''"/></td>
+                                </tr>
+
+                                <!-- 2. Shipper / Consignee -->
+                                <tr>
+                                    <td>2</td>
+                                    <td>Shipper / Consignee</td>
+                                    <td><t t-esc="o.shipper_consignee_id.name if o.shipper_consignee_id else ''"/></td>
+                                </tr>
+
+                                <!-- 3. Business Unit -->
+                                <tr>
+                                    <td>3</td>
+                                    <td>Business Unit</td>
+                                    <td>
+                                        <t t-if="o.business_unit == 'iso_local'">ISO (LOCAL/ DOMESTIK ISOTANK)</t>
+                                        <t t-elif="o.business_unit == 'iso_international'">ISO (INTERNATIONAL)</t>
+                                        <t t-elif="o.business_unit == 'fcl'">FCL</t>
+                                        <t t-elif="o.business_unit == 'lcl'">LCL</t>
+                                        <t t-elif="o.business_unit == 'air'">Air Freight</t>
+                                        <t t-elif="o.business_unit == 'trucking'">Trucking</t>
+                                    </td>
+                                </tr>
+
+                                <!-- 4. Type Inquiry -->
+                                <tr>
+                                    <td>4</td>
+                                    <td>Type Inquiry</td>
+                                    <td><t t-esc="o.type_inquiry"/></td>
+                                </tr>
+
+                                <!-- 5. Transportation Mode -->
+                                <tr>
+                                    <td>5</td>
+                                    <td>Transpotation Mode</td>
+                                    <td>
+                                        <t t-if="o.transportation_mode == 'ocean_soc'">Ocean SOC</t>
+                                        <t t-elif="o.transportation_mode == 'ocean_coc'">Ocean COC</t>
+                                        <t t-elif="o.transportation_mode == 'air'">Air</t>
+                                        <t t-elif="o.transportation_mode == 'land'">Land</t>
+                                        <t t-elif="o.transportation_mode == 'multimodal'">Multimodal</t>
+                                    </td>
+                                </tr>
+
+                                <!-- 6. Incoterms -->
+                                <tr>
+                                    <td>6</td>
+                                    <td>Incoterms</td>
+                                    <td>
+                                        <t t-if="o.incoterms_id">
+                                            <t t-esc="o.incoterms_id.code"/> (<t t-esc="o.incoterms_id.name"/>)
+                                        </t>
+                                        <t t-else="">
+                                            <t t-esc="o.incoterms_manual or ''"/>
+                                        </t>
+                                    </td>
+                                </tr>
+
+                                <!-- 7. Qty / Volume -->
+                                <tr>
+                                    <td>7</td>
+                                    <td>Qty / Volume</td>
+                                    <td><t t-esc="o.qty_volume"/></td>
+                                </tr>
+
+                                <!-- 8. Port / Point of Loading -->
+                                <tr>
+                                    <td>8</td>
+                                    <td>Port/Point Of Loading / Destination (Detail Address)</td>
+                                    <td><t t-esc="o.pol_pod or ''"/></td>
+                                </tr>
+
+                                <!-- 9. Origin -->
+                                <tr>
+                                    <td>9</td>
+                                    <td>Origin</td>
+                                    <td><t t-esc="o.origin"/></td>
+                                </tr>
+
+                                <!-- 10. Destination -->
+                                <tr>
+                                    <td>10</td>
+                                    <td>Destination</td>
+                                    <td><t t-esc="o.destination"/></td>
+                                </tr>
+
+                                <!-- 11. Cargo Commodity -->
+                                <tr>
+                                    <td>11</td>
+                                    <td>Cargo Commodity / Type / HS Code</td>
+                                    <td><t t-esc="o.cargo_commodity"/></td>
+                                </tr>
+
+                                <!-- 12. Cargo Weight -->
+                                <tr>
+                                    <td>12</td>
+                                    <td>Cargo Weight (KG) / Volume / Packaging</td>
+                                    <td><t t-esc="o.cargo_weight"/></td>
+                                </tr>
+
+                                <!-- 13. Status Cargo -->
+                                <tr>
+                                    <td>13</td>
+                                    <td>Status Cargo</td>
+                                    <td>
+                                        <t t-if="o.cargo_status == 'non_dg'">Non DG</t>
+                                        <t t-elif="o.cargo_status == 'dg'">DG (Dangerous Goods)</t>
+                                        <t t-elif="o.cargo_status == 'oog'">OOG (Out of Gauge)</t>
+                                        <t t-elif="o.cargo_status == 'reefer'">Reefer</t>
+                                    </td>
+                                </tr>
+
+                                <!-- 14. Shipment Date -->
+                                <tr>
+                                    <td>14</td>
+                                    <td>Shipment Date</td>
+                                    <td>
+                                        <t t-esc="o.shipment_date.strftime('%b %d, %Y') if o.shipment_date else ''"/>
+                                    </td>
+                                </tr>
+
+                                <!-- 15. Remarks -->
+                                <tr>
+                                    <td>15</td>
+                                    <td>Remaks</td>
+                                    <td><t t-esc="o.remarks or ''"/></td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+
+                        <!-- Footer: Requested By -->
+                        <div class="inq-footer">
+                            <span class="req-label">Request by </span>
+                            <span class="req-name"><t t-esc="o.requested_by"/></span>
+                        </div>
+
+                    </div>
+                </div>
+
+            </t>
+        </t>
+    </t>
+</template>
+
+</odoo>

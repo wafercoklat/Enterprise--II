@@ -1,0 +1,43 @@
+<odoo>
+    <data>
+        <menuitem id="menu_root" name="Enterprise" sequence="10" />
+        <!-- <menuitem id="menu_ap_pr" name="Purchase Request" parent="menu_root"
+        action="action_ap_pr" sequence="70" />
+        <menuitem id="menu_ap_po" name="Purchase Order" parent="menu_root" action="action_ap_po"
+        sequence="70" />
+        <menuitem id="menu_ap_pi" name="Purchase Invoice" parent="menu_root" action="action_ap_pi"
+        sequence="70" /> -->
+
+        <menuitem id="menu_master" name="Master" parent="menu_root" />
+        <menuitem id="menu_crm_stage" name="Crm - Stage" parent="menu_master"
+            action="action_crm_stage" sequence="70" />
+        <menuitem id="menu_crm_transportation_mode" name="Crm - Transportation Mode"
+            parent="menu_master"
+            action="action_crm_transportation_mode" sequence="70" />
+        <menuitem id="menu_ic_item" name="Items" parent="menu_master"
+            action="action_ic_item" sequence="70" />
+
+        <menuitem id="menu_management" name="Management" parent="menu_root" />
+        <menuitem id="menu_mt_user" name="Users" parent="menu_management"
+            action="action_mt_user"
+            sequence="70" />
+        <menuitem id="menu_mt_branch" name="Branch" parent="menu_management"
+            action="action_mt_branch" sequence="70" />
+        <menuitem id="menu_mt_sequence" name="Sequence" parent="menu_management"
+            action="action_mt_sequence" sequence="70" />
+
+        <menuitem id="menu_crm" name="CRM" parent="menu_root" />
+        <menuitem id="menu_crms_lead" name="Leads" parent="menu_crm" action="action_crms_lead"
+            sequence="70" />
+        <menuitem id="menu_crms_account" name="Accounts" parent="menu_crm"
+            action="action_crms_account" sequence="70" />
+        <menuitem id="menu_crms_inquiry" name="Inquiries" parent="menu_crm"
+            action="action_crms_inquiry" sequence="70" />
+        <menuitem id="menu_crms_quotation" name="Quotations" parent="menu_crm"
+            action="action_crms_quotation" sequence="70" />
+        <menuitem id="menu_crms_activity" name="Activities" parent="menu_crm"
+            action="action_crms_activity" sequence="70" />
+        <menuitem id="menu_crms_task" name="Tasks" parent="menu_crm"
+            action="action_crms_task" sequence="70" />
+    </data>
+</odoo>

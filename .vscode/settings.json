@@ -1,0 +1,19 @@
+{
+    "python.languageServer": "None",
+    "xml.symbols.enabled": false,
+  
+    "python.defaultInterpreterPath": "D:/ra/tools/python/python.exe",
+    "python.analysis.extraPaths": [
+        "D:/ra/odoo/server",
+        "D:/ra/odoo/server/addons",
+        "D:/ra/odoo/custom_addons",
+        "D:/System_Odoo/server",
+        "D:/System_Odoo/server/addons",
+        "D:/System_Odoo/server/addons_cakra"
+    ],
+
+    "python.analysis.typeCheckingMode": "off",
+    "Odoo.selectedProfile": "Disabled",
+    "python-envs.defaultEnvManager": "ms-python.python:system",
+    "python-envs.pythonProjects": [],
+}

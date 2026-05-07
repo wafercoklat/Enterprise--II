@@ -1,0 +1,50 @@
+<odoo>
+  <data>
+    <!-- List -->
+    <record id="view_ic_uom_list" model="ir.ui.view">
+      <field name="name">ic.uom.list</field>
+      <field name="model">ic.uom</field>
+      <field name="arch" type="xml">
+        <list string="Unit of Measure" class="ic_uom_list">
+          <field name="name" />
+          <field name="code" />
+          <field name="decimals" />
+          <field name="branch_id" />
+          <field name="company_id" />
+          <field name="disabled" />
+        </list>
+      </field>
+    </record>
+    <!-- List -->
+
+    <!-- Search -->
+    <record id="view_ic_uom_search" model="ir.ui.view">
+      <field name="name">ic.uom.search</field>
+      <field name="model">ic.uom</field>
+      <field name="arch" type="xml">
+        <search string="UOM">
+          <field name="name" string="Name" />
+          <field name="code" string="Code" />
+          <field name="branch_id" string="Branch" />
+          <field name="company_id" string="Company" />
+
+          <filter name="active" string="Active"
+            domain="[('disabled', '=', False)]" />
+          <filter name="inactive" string="Inactive"
+            domain="[('disabled', '=', True)]" />
+
+          <separator />
+
+          <group expand="0" string="Group By">
+            <filter name="group_company" string="Company"
+              context="{'group_by': 'company_id'}" />
+            <filter name="group_branch" string="Branch"
+              context="{'group_by': 'branch_id'}" />
+          </group>
+        </search>
+      </field>
+    </record>
+    <!-- Search -->
+
+  </data>
+</odoo>

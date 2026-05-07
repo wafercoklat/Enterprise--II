@@ -1,0 +1,45 @@
+<odoo>
+  <data>
+    <!-- List -->
+    <record id="view_mt_branch_list" model="ir.ui.view">
+      <field name="name">mt.branch.list</field>
+      <field name="model">mt.branch</field>
+      <field name="arch" type="xml">
+        <list string="Unit of Measure" class="mt_branch_list">
+          <field name="name" />
+          <field name="code" />
+          <field name="company_id" />
+          <field name="disabled" />
+        </list>
+      </field>
+    </record>
+    <!-- List -->
+
+    <!-- Search -->
+    <record id="view_mt_branch_search" model="ir.ui.view">
+      <field name="name">mt.branch.search</field>
+      <field name="model">mt.branch</field>
+      <field name="arch" type="xml">
+        <search string="UOM">
+          <field name="name" string="Name" />
+          <field name="code" string="Code" />
+          <field name="company_id" string="Company" />
+
+          <filter name="active" string="Active"
+            domain="[('disabled', '=', False)]" />
+          <filter name="inactive" string="Inactive"
+            domain="[('disabled', '=', True)]" />
+
+          <separator />
+
+          <group expand="0" string="Group By">
+            <filter name="group_company" string="Company"
+              context="{'group_by': 'company_id'}" />
+          </group>
+        </search>
+      </field>
+    </record>
+    <!-- Search -->
+
+  </data>
+</odoo>

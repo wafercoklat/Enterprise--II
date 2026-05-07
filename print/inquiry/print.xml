@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<template id="inquiry_print_preview_page" name="Inquiry Print Preview">
+<![CDATA[<!DOCTYPE html>]]>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Print Preview — <t t-out="o.number"/></title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body { height: 100%; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; background: #f3f4f6; color: #1a1a1a; }
+
+        .preview-app { display: flex; height: 100vh; overflow: hidden; }
+
+        /* Sidebar */
+        .sidebar { width: 280px; flex-shrink: 0; background: #fff; border-right: 1px solid #e5e7eb; display: flex; flex-direction: column; overflow-y: auto; }
+        .sidebar-brand { padding: 16px 18px; border-bottom: 1px solid #e5e7eb; }
+        .brand-text { font-size: 12px; font-weight: 600; color: #374151; line-height: 1.4; }
+        .brand-sub { font-size: 10.5px; color: #9ca3af; margin-top: 2px; }
+        .sidebar-section { padding: 12px 18px 4px; font-size: 10px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: #9ca3af; }
+        .sidebar-field { padding: 8px 18px; border-bottom: 1px solid #f3f4f6; }
+        .field-label { font-size: 10px; color: #9ca3af; margin-bottom: 2px; font-weight: 500; }
+        .field-value { font-size: 12px; color: #1f2937; font-weight: 500; line-height: 1.4; }
+
+        /* Preview pane */
+        .preview-pane { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+        /* Toolbar */
+        .toolbar { background: #fff; border-bottom: 1px solid #e5e7eb; padding: 10px 24px; display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+        .toolbar-info { flex: 1; }
+        .toolbar-title { font-size: 14px; font-weight: 600; color: #111827; }
+        .toolbar-sub { font-size: 11px; color: #9ca3af; margin-top: 1px; }
+        .toolbar-divider { width: 1px; height: 24px; background: #e5e7eb; }
+        .btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; font-size: 12.5px; font-weight: 500; border-radius: 7px; border: 1px solid #d1d5db; background: #fff; color: #374151; cursor: pointer; text-decoration: none; transition: background 0.12s; white-space: nowrap; }
+        .btn:hover { background: #f9fafb; border-color: #9ca3af; }
+        .btn:active { transform: scale(0.97); }
+        .btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+        .btn-primary { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
+        .btn-primary:hover { background: #1e40af; border-color: #1e40af; }
+
+        /* Paper area */
+        .paper-scroll { flex: 1; overflow-y: auto; padding: 36px 24px; background: #d1d5db; display: flex; justify-content: center; align-items: flex-start; }
+        .paper { width: 794px; min-height: 1123px; background: #fff; box-shadow: 0 4px 24px rgba(0,0,0,0.15), 0 1px 4px rgba(0,0,0,0.08); padding: 60px 64px 72px; color: #111; font-family: Arial, Helvetica, sans-serif; border-radius: 2px; }
+
+        /* Document */
+        .doc-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 28px; }
+        .logo-area { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+        .logo-area img { height: 64px; width: auto; }
+        .company-name { font-size: 13pt; font-weight: bold; color: #111; text-align: center; }
+        .meta-right { text-align: right; line-height: 1.8; }
+        .meta-date { font-size: 10pt; color: #555; }
+        .meta-number { font-size: 13pt; font-weight: bold; color: #111; }
+        .meta-doc-number { font-size: 10pt; font-weight: bold; color: #111; }
+
+        table.inq-tbl { width: 100%; border-collapse: collapse; font-size: 10pt; }
+        table.inq-tbl th, table.inq-tbl td { border: 1px solid #aaa; padding: 7px 11px; vertical-align: top; color: #111; }
+        table.inq-tbl thead th { background: #f2f2f2; font-weight: bold; text-align: center; font-size: 9.5pt; color: #333; }
+        table.inq-tbl tbody td:nth-child(1) { text-align: center; width: 36px; color: #666; font-size: 9pt; }
+        table.inq-tbl tbody td:nth-child(2) { width: 42%; color: #444; }
+
+        .doc-footer { margin-top: 22px; font-size: 10.5pt; color: #333; }
+        .doc-footer strong { font-size: 12pt; font-weight: bold; color: #111; }
+
+        /* Print */
+        @media print {
+            html, body { height: auto; background: #fff; }
+            .preview-app { display: block; height: auto; }
+            .sidebar, .toolbar { display: none !important; }
+            .preview-pane { display: block; overflow: visible; }
+            .paper-scroll { padding: 0; background: #fff; display: block; overflow: visible; }
+            .paper { width: 100%; min-height: unset; box-shadow: none; padding: 0; border-radius: 0; }
+            @page { size: A4 portrait; margin: 20mm 18mm; }
+        }
+    </style>
+    <script>
+        if (window.opener) {
+            window.resizeTo(1100, 800);
+            window.moveTo(100, 50);
+        }
+    </script>
+</head>
+<body>
+<div class="preview-app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-text"><t t-out="company.name"/></div>
+            <div class="brand-sub">Inquiry</div>
+        </div>
+
+        <div class="sidebar-section">Document</div>
+        <div class="sidebar-field">
+            <div class="field-label">Inquiry Number</div>
+            <div class="field-value"><t t-out="o.number or '-'"/></div>
+        </div>
+        <div class="sidebar-field">
+            <div class="field-label">Subject</div>
+            <div class="field-value"><t t-out="o.subject or '-'"/></div>
+        </div>
+        <div class="sidebar-field">
+            <div class="field-label">Date</div>
+            <div class="field-value"><t t-out="o.date.strftime('%d %b %Y') if o.date else '-'"/></div>
+        </div>
+        <div class="sidebar-field">
+            <div class="field-label">Requested By</div>
+            <div class="field-value"><t t-out="o.create_uid.name if o.create_uid else '-'"/></div>
+        </div>
+
+        <div class="sidebar-section">Parties</div>
+        <div class="sidebar-field">
+            <div class="field-label">Customer</div>
+            <div class="field-value"><t t-out="o.account_id.name if o.account_id else '-'"/></div>
+        </div>
+        <div class="sidebar-field">
+            <div class="field-label">Contact</div>
+            <div class="field-value"><t t-out="o.contact_id.name if o.contact_id else '-'"/></div>
+        </div>
+        <div class="sidebar-field">
+            <div class="field-label">Shipper / Consignee</div>
+            <div class="field-value"><t t-out="o.shipper or '-'"/></div>
+        </div>
+
+        <div class="sidebar-section">Shipment</div>
+        <div class="sidebar-field">
+            <div class="field-label">Business Unit</div>
+            <div class="field-value"><t t-out="o.bussines_unit_id.name if o.bussines_unit_id else '-'"/></div>
+        </div>
+        <div class="sidebar-field">
+            <div class="field-label">Type Inquiry</div>
+            <div class="field-value"><t t-out="', '.join(o.type_id.mapped('name')) if o.type_id else '-'"/></div>
+        </div>
+        <div class="sidebar-field">
+            <div class="field-label">Transportation Mode</div>
+            <div class="field-value"><t t-out="', '.join(o.transportation_id.mapped('name')) if o.transportation_id else '-'"/></div>
+        </div>
+        <div class="sidebar-field">
+            <div class="field-label">Incoterms</div>
+            <div class="field-value"><t t-out="o.incoterms_id.name if o.incoterms_id else '-'"/></div>
+        </div>
+        <div class="sidebar-field">
+            <div class="field-label">Qty (KG)</div>
+            <div class="field-value"><t t-out="o.qty if o.qty else '-'"/></div>
+        </div>
+        <div class="sidebar-field">
+            <div class="field-label">Port / Point Of Loading / Destination</div>
+            <div class="field-value"><t t-out="o.detail_address or '-'"/></div>
+        </div>
+        <div class="sidebar-field">
+            <div class="field-label">Origin</div>
+            <div class="field-value"><t t-out="o.origin or '-'"/></div>
+        </div>
+        <div class="sidebar-field">
+            <div class="field-label">Destination</div>
+            <div class="field-value"><t t-out="o.destination or '-'"/></div>
+        </div>
+        <div class="sidebar-field">
+            <div class="field-label">Cargo Commodity / Type / HS Code</div>
+            <div class="field-value"><t t-out="o.cargo or '-'"/></div>
+        </div>
+        <div class="sidebar-field">
+            <div class="field-label">Cargo Weight (KG) / Volume / Packaging</div>
+            <div class="field-value"><t t-out="o.cargo_weight or '-'"/></div>
+        </div>
+        <div class="sidebar-field">
+            <div class="field-label">Status Cargo</div>
+            <div class="field-value"><t t-out="o.cargo_status or '-'"/></div>
+        </div>
+        <div class="sidebar-field">
+            <div class="field-label">Shipment Date</div>
+            <div class="field-value"><t t-out="o.date_shipment.strftime('%d %b %Y') if o.date_shipment else '-'"/></div>
+        </div>
+        <div class="sidebar-field">
+            <div class="field-label">Remarks</div>
+            <div class="field-value"><t t-out="o.remark or '-'"/></div>
+        </div>
+    </aside>
+
+    <!-- PREVIEW PANE -->
+    <div class="preview-pane">
+
+        <!-- Toolbar -->
+        <div class="toolbar">
+            <div class="toolbar-info">
+                <div class="toolbar-title"><t t-out="o.number or ''"/> — Print Preview</div>
+                <div class="toolbar-sub">
+                    <t t-out="o.account_id.name if o.account_id else ''"/>
+                    <t t-if="o.origin and o.destination"> · <t t-out="o.origin"/> → <t t-out="o.destination"/></t>
+                </div>
+            </div>
+            <div class="toolbar-divider"></div>
+            <button class="btn" onclick="window.close()">
+                <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8 2L3 7l5 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Close
+            </button>
+            <button class="btn btn-primary" onclick="window.print()">
+                <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="2" y="1.5" width="10" height="5" rx="0.8" stroke="white" stroke-width="1.1"/>
+                    <rect x="3" y="8" width="8" height="4.5" rx="0.8" stroke="white" stroke-width="1.1"/>
+                    <path d="M2 6.5h10v4H2z" fill="none" stroke="white" stroke-width="1.1"/>
+                    <circle cx="10.5" cy="8.5" r="0.7" fill="white"/>
+                </svg>
+                Print
+            </button>
+        </div>
+
+        <!-- A4 Paper -->
+        <div class="paper-scroll">
+            <div class="paper">
+
+                <div class="doc-header">
+                    <div class="logo-area">
+                        <t t-if="company.logo">
+                            <img t-att-src="'data:image/png;base64,' + company.logo.decode('utf-8')" alt="Logo"/>
+                        </t>
+                        <div class="company-name"><t t-out="company.name"/></div>
+                    </div>
+                    <div class="meta-right">
+                        <div class="meta-date"><t t-out="o.date.strftime('%b %d, %Y') if o.date else ''"/></div>
+                        <div class="meta-number"><t t-out="o.number or ''"/></div>
+                        <div class="meta-doc-number">DOC NUMBER:  F-BDM-01-01</div>
+                    </div>
+                </div>
+
+                <table class="inq-tbl">
+                    <thead>
+                        <tr><th>No</th><th>Deskripsi</th><th>Item</th></tr>
+                    </thead>
+                    <tbody>
+                        <!-- 1. Customer -->
+                        <tr>
+                            <td>1</td><td>Customer</td>
+                            <td><t t-out="o.account_id.name if o.account_id else ''"/></td>
+                        </tr>
+                        <!-- 2. Shipper / Consignee -->
+                        <tr>
+                            <td>2</td><td>Shipper / Consignee</td>
+                            <td><t t-out="o.shipper or ''"/></td>
+                        </tr>
+                        <!-- 3. Business Unit -->
+                        <tr>
+                            <td>3</td><td>Business Unit</td>
+                            <td><t t-out="o.bussines_unit_id.name if o.bussines_unit_id else ''"/></td>
+                        </tr>
+                        <!-- 4. Type Inquiry (Many2many — joined) -->
+                        <tr>
+                            <td>4</td><td>Type Inquiry</td>
+                            <td><t t-out="', '.join(o.type_id.mapped('name')) if o.type_id else ''"/></td>
+                        </tr>
+                        <!-- 5. Transportation Mode (Many2many — joined) -->
+                        <tr>
+                            <td>5</td><td>Transportation Mode</td>
+                            <td><t t-out="', '.join(o.transportation_id.mapped('name')) if o.transportation_id else ''"/></td>
+                        </tr>
+                        <!-- 6. Incoterms -->
+                        <tr>
+                            <td>6</td><td>Incoterms</td>
+                            <td><t t-out="o.incoterms_id.name if o.incoterms_id else ''"/></td>
+                        </tr>
+                        <!-- 7. Qty -->
+                        <tr>
+                            <td>7</td><td>Qty (KG)</td>
+                            <td><t t-out="o.qty if o.qty else ''"/></td>
+                        </tr>
+                        <!-- 8. Port / Point Of Loading -->
+                        <tr>
+                            <td>8</td><td>Port/Point Of Loading / Destination (Detail Address)</td>
+                            <td><t t-out="o.detail_address or ''"/></td>
+                        </tr>
+                        <!-- 9. Origin -->
+                        <tr>
+                            <td>9</td><td>Origin</td>
+                            <td><t t-out="o.origin or ''"/></td>
+                        </tr>
+                        <!-- 10. Destination -->
+                        <tr>
+                            <td>10</td><td>Destination</td>
+                            <td><t t-out="o.destination or ''"/></td>
+                        </tr>
+                        <!-- 11. Cargo Commodity -->
+                        <tr>
+                            <td>11</td><td>Cargo Commodity / Type / HS Code</td>
+                            <td><t t-out="o.cargo or ''"/></td>
+                        </tr>
+                        <!-- 12. Cargo Weight -->
+                        <tr>
+                            <td>12</td><td>Cargo Weight (KG) / Volume / Packaging</td>
+                            <td><t t-out="o.cargo_weight or ''"/></td>
+                        </tr>
+                        <!-- 13. Status Cargo -->
+                        <tr>
+                            <td>13</td><td>Status Cargo</td>
+                            <td><t t-out="o.cargo_status or ''"/></td>
+                        </tr>
+                        <!-- 14. Shipment Date -->
+                        <tr>
+                            <td>14</td><td>Shipment Date</td>
+                            <td><t t-out="o.date_shipment.strftime('%b %d, %Y') if o.date_shipment else ''"/></td>
+                        </tr>
+                        <!-- 15. Remarks -->
+                        <tr>
+                            <td>15</td><td>Remarks</td>
+                            <td><t t-out="o.remark or ''"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="doc-footer">
+                    Request by <strong><t t-out="o.create_uid.name if o.create_uid else ''"/></strong>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+</body>
+</html>
+</template>
+
+</odoo>

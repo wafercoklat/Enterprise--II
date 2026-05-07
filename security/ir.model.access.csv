@@ -1,0 +1,99 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_mt_branch_user,mt.branch user,model_mt_branch,apps.group_user,1,1,1,0
+access_mt_branch_validator,mt.branch validator,model_mt_branch,apps.group_validator,1,1,0,0
+access_mt_branch_admin,mt.branch admin,model_mt_branch,apps.group_admin,1,1,1,1
+access_mt_sequence_user,mt.sequence user,model_mt_sequence,apps.group_user,1,1,1,0
+access_mt_sequence_validator,mt.sequence validator,model_mt_sequence,apps.group_validator,1,1,0,0
+access_mt_sequence_admin,mt.sequence admin,model_mt_sequence,apps.group_admin,1,1,1,1
+access_mt_sequence_registry_user,mt.sequence registry user,model_mt_sequence_registry,apps.group_user,1,1,1,0
+access_mt_sequence_registry_validator,mt.sequence registry validator,model_mt_sequence_registry,apps.group_validator,1,1,0,0
+access_mt_sequence_registry_admin,mt.sequence registry admin,model_mt_sequence_registry,apps.group_admin,1,1,1,1
+access_mt_sequence_counter_user,mt.sequence counter user,model_mt_sequence_counter,apps.group_user,1,1,1,0
+access_mt_sequence_counter_validator,mt.sequence counter validator,model_mt_sequence_counter,apps.group_validator,1,1,0,0
+access_mt_sequence_counter_admin,mt.sequence counter admin,model_mt_sequence_counter,apps.group_admin,1,1,1,1
+access_res_users_user,res.users user,model_res_users,apps.group_user,1,0,0,0
+access_mt_cost_center_user,mt.cost.center user,model_mt_cost_center,apps.group_user,1,1,1,0
+access_mt_cost_center_validator,mt.cost.center validator,model_mt_cost_center,apps.group_validator,1,1,0,0
+access_mt_cost_center_admin,mt.cost.center admin,model_mt_cost_center,apps.group_admin,1,1,1,1
+
+access_crms_lead_user,crms.lead user,model_crms_lead,apps.group_user,1,1,1,0
+access_crms_lead_validator,crms.lead validator,model_crms_lead,apps.group_validator,1,1,0,0
+access_crms_lead_admin,crms.lead admin,model_crms_lead,apps.group_admin,1,1,1,1
+access_crms_lead_source_user,crms.lead source user,model_crms_lead_source,apps.group_user,1,1,1,0
+access_crms_lead_source_validator,crms.lead source validator,model_crms_lead_source,apps.group_validator,1,1,0,0
+access_crms_lead_source_admin,crms.lead source admin,model_crms_lead_source,apps.group_admin,1,1,1,1
+access_crms_lead_status_user,crms.lead status user,model_crms_lead_status,apps.group_user,1,1,1,0
+access_crms_lead_status_validator,crms.lead status validator,model_crms_lead_status,apps.group_validator,1,1,0,0
+access_crms_lead_status_admin,crms.lead status admin,model_crms_lead_status,apps.group_admin,1,1,1,1
+access_crms_account_user,crms.account user,model_crms_account,apps.group_user,1,1,1,0
+access_crms_account_validator,crms.account validator,model_crms_account,apps.group_validator,1,1,0,0
+access_crms_account_admin,crms.account admin,model_crms_account,apps.group_admin,1,1,1,1
+access_crms_contact_user,crms.contact user,model_crms_contact,apps.group_user,1,1,1,0
+access_crms_contact_validator,crms.contact validator,model_crms_contact,apps.group_validator,1,1,0,0
+access_crms_contact_admin,crms.contact admin,model_crms_contact,apps.group_admin,1,1,1,1
+access_crms_inquiry_user,crms.inquiry user,model_crms_inquiry,apps.group_user,1,1,1,0
+access_crms_inquiry_validator,crms.inquiry validator,model_crms_inquiry,apps.group_validator,1,1,0,0
+access_crms_inquiry_admin,crms.inquiry admin,model_crms_inquiry,apps.group_admin,1,1,1,1
+access_crms_stage_user,crms.stage user,model_crms_stage,apps.group_user,1,1,1,0
+access_crms_stage_validator,crms.stage validator,model_crms_stage,apps.group_validator,1,1,0,0
+access_crms_stage_admin,crms.stage admin,model_crms_stage,apps.group_admin,1,1,1,1
+access_crms_business_unit_user,crms.business.unit user,model_crms_business_unit,apps.group_user,1,1,1,0
+access_crms_business_unit_validator,crms.business.unit validator,model_crms_business_unit,apps.group_validator,1,1,0,0
+access_crms_business_unit_admin,crms.business.unit admin,model_crms_business_unit,apps.group_admin,1,1,1,1
+access_crms_inquiry_type_user,crms.inquiry.type user,model_crms_inquiry_type,apps.group_user,1,1,1,0
+access_crms_inquiry_type_validator,crms.inquiry.type validator,model_crms_inquiry_type,apps.group_validator,1,1,0,0
+access_crms_inquiry_type_admin,crms.inquiry.type admin,model_crms_inquiry_type,apps.group_admin,1,1,1,1
+access_crms_inquiry_service_user,crms.inquiry.service user,model_crms_inquiry_service,apps.group_user,1,1,1,0
+access_crms_inquiry_service_validator,crms.inquiry.service validator,model_crms_inquiry_service,apps.group_validator,1,1,0,0
+access_crms_inquiry_service_admin,crms.inquiry.service admin,model_crms_inquiry_service,apps.group_admin,1,1,1,1
+access_crms_inquiry_service_type_user,crms.inquiry.service.type user,model_crms_inquiry_service_type,apps.group_user,1,1,1,0
+access_crms_inquiry_service_type_validator,crms.inquiry.service.type validator,model_crms_inquiry_service_type,apps.group_validator,1,1,0,0
+access_crms_inquiry_service_type_admin,crms.inquiry.service.type admin,model_crms_inquiry_service_type,apps.group_admin,1,1,1,1
+access_crms_inquiry_incoterm_user,crms.inquiry.incoterm user,model_crms_inquiry_incoterm,apps.group_user,1,1,1,0
+access_crms_inquiry_incoterm_validator,crms.inquiry.incoterm validator,model_crms_inquiry_incoterm,apps.group_validator,1,1,0,0
+access_crms_inquiry_incoterm_admin,crms.inquiry.incoterm admin,model_crms_inquiry_incoterm,apps.group_admin,1,1,1,1
+access_crms_transportation_mode_user,crms.transportation.mode user,model_crms_transportation_mode,apps.group_user,1,1,1,0
+access_crms_transportation_mode_validator,crms.transportation.mode validator,model_crms_transportation_mode,apps.group_validator,1,1,0,0
+access_crms_transportation_mode_admin,crms.transportation.mode admin,model_crms_transportation_mode,apps.group_admin,1,1,1,1
+access_crms_quotation_user,crms.quotation user,model_crms_quotation,apps.group_user,1,1,1,0
+access_crms_quotation_validator,crms.quotation validator,model_crms_quotation,apps.group_validator,1,1,0,0
+access_crms_quotation_admin,crms.quotation admin,model_crms_quotation,apps.group_admin,1,1,1,1
+access_crms_quotation_item_user,crms.quotation.item user,model_crms_quotation_item,apps.group_user,1,1,1,0
+access_crms_quotation_item_validator,crms.quotation.item validator,model_crms_quotation_item,apps.group_validator,1,1,0,0
+access_crms_quotation_item_admin,crms.quotation.item admin,model_crms_quotation_item,apps.group_admin,1,1,1,1
+access_crms_quotation_additional_user,crms.quotation.additional user,model_crms_quotation_additional,apps.group_user,1,1,1,0
+access_crms_quotation_additional_validator,crms.quotation.additional validator,model_crms_quotation_additional,apps.group_validator,1,1,0,0
+access_crms_quotation_additional_admin,crms.quotation.additional admin,model_crms_quotation_additional,apps.group_admin,1,1,1,1
+access_crms_task_user,crms.task user,model_crms_task,apps.group_user,1,1,1,0
+access_crms_task_validator,crms.task validator,model_crms_task,apps.group_validator,1,1,0,0
+access_crms_task_admin,crms.task admin,model_crms_task,apps.group_admin,1,1,1,1
+access_crms_activity_user,crms.activity user,model_crms_activity,apps.group_user,1,1,1,0
+access_crms_activity_validator,crms.activity validator,model_crms_activity,apps.group_validator,1,1,0,0
+access_crms_activity_admin,crms.activity admin,model_crms_activity,apps.group_admin,1,1,1,1
+access_crms_status_user,crms.status user,model_crms_status,apps.group_user,1,1,1,0
+access_crms_status_validator,crms.status validator,model_crms_status,apps.group_validator,1,1,0,0
+access_crms_status_admin,crms.status admin,model_crms_status,apps.group_admin,1,1,1,1
+access_crms_industry_user,crms.industry user,model_crms_industry,apps.group_user,1,1,1,0
+access_crms_industry_validator,crms.industry validator,model_crms_industry,apps.group_validator,1,1,0,0
+access_crms_industry_admin,crms.industry admin,model_crms_industry,apps.group_admin,1,1,1,1
+access_crms_intensity_user,crms intensity user,model_crms_intensity,apps.group_user,1,1,1,0
+access_crms_intensity_validator,crms intensity validator,model_crms_intensity,apps.group_validator,1,1,0,0
+access_crms_intensity_admin,crms intensity admin,model_crms_intensity,apps.group_admin,1,1,1,1
+access_crms_periode_user,crms.periode user,model_crms_periode,apps.group_user,1,1,1,0
+access_crms_periode_validator,crms.periode validator,model_crms_periode,apps.group_validator,1,1,0,0
+access_crms_periode_admin,crms.periode admin,model_crms_periode,apps.group_admin,1,1,1,1
+access_crms_priority_user,crms.priority user,model_crms_priority,apps.group_user,1,1,1,0
+access_crms_priority_validator,crms.priority validator,model_crms_priority,apps.group_validator,1,1,0,0
+access_crms_priority_admin,crms.priority admin,model_crms_priority,apps.group_admin,1,1,1,1
+access_ic_warehouse_user,ic.warehouse user,model_ic_warehouse,apps.group_user,1,1,1,0
+access_ic_warehouse_validator,ic.warehouse validator,model_ic_warehouse,apps.group_validator,1,1,0,0
+access_ic_warehouse_admin,ic.warehouse admin,model_ic_warehouse,apps.group_admin,1,1,1,1
+access_ic_item_category_user,ic.item.category user,model_ic_item_category,apps.group_user,1,1,1,0
+access_ic_item_category_validator,ic.item.category validator,model_ic_item_category,apps.group_validator,1,1,0,0
+access_ic_item_category_admin,ic.item.category admin,model_ic_item_category,apps.group_admin,1,1,1,1
+access_ic_item_type_user,ic.item.type user,model_ic_item_type,apps.group_user,1,1,1,0
+access_ic_item_type_validator,ic.item.type validator,model_ic_item_type,apps.group_validator,1,1,0,0
+access_ic_item_type_admin,ic.item.type admin,model_ic_item_type,apps.group_admin,1,1,1,1
+access_ac_account_user,ac.account.type user,model_ac_account,apps.group_user,1,1,1,0
+access_ac_account_validator,ac.account.type validator,model_ac_account,apps.group_validator,1,1,0,0
+access_ac_account_admin,ac.account.type admin,model_ac_account,apps.group_admin,1,1,1,1

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data>
+    <record id="view_mt_sequence_list" model="ir.ui.view">
+      <field name="name">mt.sequence.list</field>
+      <field name="model">mt.sequence</field>
+      <field name="arch" type="xml">
+        <list string="Sequences" class="ic_uom_list">
+          <field name="name" />
+          <field name="prefix" />
+          <field name="use_type" />
+          <field name="use_branch" />
+          <field name="padding" />
+          <field name="reset_period" />
+          <field name="counter_ids" />
+          <field name="use_type" />
+          <field name="code" />
+          <field name="branch_id" />
+          <field name="disabled" widget="ic_status_indicator" />
+        </list>
+      </field>
+    </record>
+
+    <!-- SEARCH VIEW -->
+    <record id="view_mt_sequence_search" model="ir.ui.view">
+      <field name="name">mt.sequence.search</field>
+      <field name="model">mt.sequence</field>
+      <field name="arch" type="xml">
+        <search string="Sequences">
+          <field name="name" string="Name" />
+          <field name="code" string="Code" />
+          <field name="branch_id" string="Branch" />
+
+          <filter name="disabled" string="Active"
+            domain="[('disabled', '=', False)]" />
+          <filter name="inactive" string="Inactive"
+            domain="[('disabled', '=', True)]" />
+          
+          <separator />
+
+          <group expand="0" string="Group By">
+            <filter name="group_branch" string="Branch"
+              context="{'group_by': 'branch_id'}" />
+          </group>
+        </search>
+      </field>
+    </record>
+  </data>
+</odoo>

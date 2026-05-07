@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ─────────────────────────────────────────────
+         CRM TASK — LIST VIEW
+    ───────────────────────────────────────────── -->
+
+    <record id="view_crms_task_list" model="ir.ui.view">
+        <field name="name">crms.task.list</field>
+        <field name="model">crms.task</field>
+        <field name="arch" type="xml">
+            <list string="List"
+                decoration-muted="state == 'draft'"
+                decoration-info="state == 'created'">
+                <field name="number" />
+                <field name="date" />
+                <field name="subject" />
+                <field name="account_id" optional="show" />
+                <field name="contact_id" optional="show" />
+                <field name="status_id" />
+                <field name="description" />
+                <field name="vertical_industry" />
+                <field name="business_unit" />
+                <field name="competitor_assumption" />
+                <field name="intencity_id" />
+                <field name="estimation_value" />
+                <field name="periode_id" />
+                <field name="priority_id" />
+                <field name="notes" />
+                <field name="amount" />
+            </list>
+        </field>
+    </record>
+
+
+    <!-- ─────────────────────────────────────────────
+         CRM TASK — SEARCH VIEW
+    ───────────────────────────────────────────── -->
+
+    <record id="view_crms_task_search" model="ir.ui.view">
+        <field name="name">crms.task.search</field>
+        <field name="model">crms.task</field>
+        <field name="arch" type="xml">
+            <search string="Search CRM Tasks">
+
+                <field name="number" string="Task Number" />
+                <field name="subject" string="Subject" />
+                <field name="account_id" string="Customer" />
+                <field name="contact_id" string="Contact" />
+                <field name="date" string="Date" />
+                <field name="status_id" />
+                <field name="description" />
+                <field name="vertical_industry" />
+                <field name="business_unit" />
+                <field name="competitor_assumption" />
+                <field name="intencity_id" />
+                <field name="estimation_value" />
+                <field name="periode_id" />
+                <field name="priority_id" />
+                <field name="notes" />
+                <field name="amount" />
+
+                <separator />
+
+                <!-- Filters -->
+                <filter name="filter_draft"
+                    string="Draft"
+                    domain="[('state', '=', 'draft')]" />
+                <filter name="filter_created"
+                    string="Created"
+                    domain="[('state', '=', 'created')]" />
+
+                <separator />
+
+                <filter name="filter_today"
+                    string="Today"
+                    domain="[('date', '=', context_today().strftime('%Y-%m-%d'))]" />
+                <filter name="filter_this_month"
+                    string="This Month"
+                    domain="[
+                            ('date', '&gt;=', (context_today() + relativedelta(day=1)).strftime('%Y-%m-%d')),
+                            ('date', '&lt;=', (context_today() + relativedelta(day=31)).strftime('%Y-%m-%d'))
+                        ]" />
+
+                <!-- Group By -->
+                <group expand="0" string="Group By">
+                    <filter name="group_vendor"
+                        string="Customer"
+                        context="{'group_by': 'account_id'}" />
+                </group>
+
+            </search>
+        </field>
+    </record>
+</odoo>
